@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Staff Learning Portal – Grow Brooklyn</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --gb-green:#0F5C5C;
+  --gb-green-mid:#1A8080;
+  --gb-green-light:#E4F4F4;
+  --gb-green-pale:#F0FAF9;
+  --gb-gold:#D4A847;
+  --gb-gold-light:#FDF6E3;
+  --off-white:#F8F9FA;
+  --white:#FFFFFF;
+  --ink:#1A1A2E;
+  --ink-mid:#3D3D5C;
+  --ink-soft:#6B7080;
+  --border:#E2E8F0;
+  --radius:12px;
+  --radius-lg:20px;
+  --shadow:0 2px 8px rgba(15,92,92,.08),0 1px 3px rgba(0,0,0,.04);
+  --shadow-hover:0 8px 24px rgba(15,92,92,.14),0 2px 8px rgba(0,0,0,.06);
+  --font:'Inter',system-ui,sans-serif;
+}
+html{scroll-behavior:smooth}
+body{font-family:var(--font);background:var(--off-white);color:var(--ink);line-height:1.6}
+
+/* ── TOPBAR ── */
+.topbar{background:var(--gb-green);padding:8px 0}
+.topbar-inner{max-width:1020px;margin:0 auto;padding:0 28px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px}
+.topbar-left{display:flex;align-items:center;gap:10px}
+.topbar-dot{width:6px;height:6px;border-radius:50%;background:var(--gb-gold)}
+.topbar-org{font-size:11.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.9)}
+.topbar-right{font-size:11px;color:rgba(255,255,255,.45)}
+
+/* ── HERO ── */
+.hero{background:var(--gb-green);position:relative;overflow:hidden;padding:64px 28px 56px}
+.hero-shapes{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.hero-shapes span{position:absolute;border-radius:50%;background:rgba(255,255,255,.04)}
+.hero-shapes span:nth-child(1){width:400px;height:400px;top:-120px;right:-80px}
+.hero-shapes span:nth-child(2){width:240px;height:240px;bottom:-60px;left:10%}
+.hero-shapes span:nth-child(3){width:160px;height:160px;top:50%;left:40%;transform:translate(-50%,-50%)}
+.hero-inner{max-width:1020px;margin:0 auto;position:relative}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);border-radius:20px;padding:5px 14px 5px 8px;margin-bottom:20px}
+.hero-badge-dot{width:8px;height:8px;border-radius:50%;background:var(--gb-gold)}
+.hero-badge span{font-size:12px;font-weight:600;color:rgba(255,255,255,.9);letter-spacing:.04em}
+.hero-title{font-size:clamp(32px,5vw,52px);font-weight:800;color:var(--white);line-height:1.1;letter-spacing:-.03em;margin-bottom:16px;max-width:620px}
+.hero-title em{font-style:normal;color:var(--gb-gold)}
+.hero-sub{font-size:16px;color:rgba(255,255,255,.75);max-width:520px;line-height:1.7;margin-bottom:36px}
+.hero-chips{display:flex;flex-wrap:wrap;gap:10px}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:7px 14px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);border-radius:30px;font-size:13px;font-weight:500;color:rgba(255,255,255,.85)}
+.chip-num{font-weight:800;color:var(--gb-gold)}
+
+/* ── MAIN ── */
+.main{max-width:1020px;margin:0 auto;padding:44px 28px 72px}
+
+/* ── HOW-TO ── */
+.howto{background:var(--white);border:1px solid var(--border);border-radius:var(--radius-lg);padding:36px;margin-bottom:52px;box-shadow:var(--shadow)}
+.howto-head{display:flex;align-items:center;gap:12px;margin-bottom:28px}
+.howto-icon{width:38px;height:38px;border-radius:10px;background:var(--gb-green-light);display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0}
+.howto-title{font-size:17px;font-weight:700;color:var(--gb-green)}
+.steps-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:20px}
+.step{background:var(--gb-green-pale);border:1px solid var(--gb-green-light);border-radius:var(--radius);padding:18px 16px}
+.step-num{font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--gb-green-mid);margin-bottom:8px}
+.step-title{font-size:14px;font-weight:700;color:var(--ink);margin-bottom:4px}
+.step-body{font-size:13px;color:var(--ink-soft);line-height:1.5}
+
+/* ── CAT SECTION ── */
+.section-eyebrow{font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--gb-green-mid);margin-bottom:16px}
+.cat-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:18px;margin-bottom:52px}
+.cat-card{background:var(--white);border:1.5px solid var(--border);border-radius:var(--radius-lg);padding:26px 24px 22px;text-decoration:none;display:block;transition:all .2s ease;box-shadow:var(--shadow);position:relative;overflow:hidden}
+.cat-card::before{content:'';position:absolute;top:0;left:0;right:0;height:4px;border-radius:var(--radius-lg) var(--radius-lg) 0 0;opacity:0;transition:opacity .2s}
+.cat-card:hover{border-color:transparent;box-shadow:var(--shadow-hover);transform:translateY(-3px)}
+.cat-card:hover::before{opacity:1}
+.cat-card.office::before{background:linear-gradient(90deg,#1565C0,#42A5F5)}
+.cat-card.ai::before{background:linear-gradient(90deg,#4527A0,#9C27B0)}
+.cat-card.acct::before{background:linear-gradient(90deg,#1B5E20,#43A047)}
+.cat-card.write::before{background:linear-gradient(90deg,#E65100,#FFA726)}
+.cat-card.social::before{background:linear-gradient(90deg,#880E4F,#E91E63)}
+.cat-card.mgmt::before{background:linear-gradient(90deg,#0A3D3D,#1A8080)}
+.cat-card-top{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:14px}
+.cat-icon-wrap{width:48px;height:48px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0}
+.cat-arrow{font-size:20px;color:var(--border);transition:color .2s,transform .2s}
+.cat-card:hover .cat-arrow{color:var(--gb-green);transform:translateX(3px)}
+.cat-name{font-size:16px;font-weight:800;color:var(--ink);margin-bottom:5px;line-height:1.2}
+.cat-desc{font-size:13px;color:var(--ink-soft);line-height:1.5;margin-bottom:14px}
+.cat-meta{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.cat-pill{font-size:11px;font-weight:600;padding:3px 9px;border-radius:20px;background:var(--gb-green-pale);color:var(--gb-green)}
+
+/* ── MONDAY BLOCK ── */
+.monday-block{background:var(--ink);border-radius:var(--radius-lg);padding:36px;display:grid;grid-template-columns:1fr auto;gap:28px;align-items:center}
+.monday-label{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--gb-gold);margin-bottom:10px}
+.monday-title{font-size:20px;font-weight:800;color:var(--white);margin-bottom:8px;line-height:1.25}
+.monday-body{font-size:14px;color:rgba(255,255,255,.55);line-height:1.6;max-width:500px}
+.monday-btn{display:inline-flex;align-items:center;gap:8px;background:var(--gb-green-mid);color:var(--white);font-size:13px;font-weight:700;padding:12px 22px;border-radius:10px;text-decoration:none;white-space:nowrap;transition:background .15s,transform .15s;flex-shrink:0}
+.monday-btn:hover{background:var(--gb-green);transform:scale(1.02)}
+
+/* ── FOOTER ── */
+footer{background:var(--gb-green);padding:28px}
+.footer-inner{max-width:1020px;margin:0 auto;text-align:center}
+footer p{font-size:12px;color:rgba(255,255,255,.45);line-height:1.8}
+footer a{color:rgba(255,255,255,.7);text-decoration:none}
+footer a:hover{color:var(--gb-gold)}
+
+/* ── RESPONSIVE ── */
+@media(max-width:720px){
+  .steps-grid{grid-template-columns:1fr 1fr}
+  .monday-block{grid-template-columns:1fr}
+  .monday-btn{width:fit-content}
+  .hero{padding:44px 20px 40px}
+  .main{padding:32px 20px 56px}
+}
+@media(max-width:440px){
+  .steps-grid{grid-template-columns:1fr}
+  .cat-grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="topbar-inner">
+    <div class="topbar-left">
+      <div class="topbar-dot"></div>
+      <span class="topbar-org">Grow Brooklyn, Inc.</span>
+    </div>
+    <span class="topbar-right">Staff Resource · Internal Use Only</span>
+  </div>
+</div>
+
+<section class="hero">
+  <div class="hero-shapes"><span></span><span></span><span></span></div>
+  <div class="hero-inner">
+    <div class="hero-badge">
+      <div class="hero-badge-dot"></div>
+      <span>Professional Development</span>
+    </div>
+    <h1 class="hero-title">Your <em>Learning Portal</em> at Grow Brooklyn</h1>
+    <p class="hero-sub">Free, self-paced training built for every role here. Every course costs nothing to access. Learn at your own pace — and log your progress when you're done.</p>
+    <div class="hero-chips">
+      <div class="chip"><span class="chip-num">27</span> Free Courses</div>
+      <div class="chip"><span class="chip-num">6</span> Categories</div>
+      <div class="chip"><span class="chip-num">100%</span> Self-Paced</div>
+      <div class="chip"><span class="chip-num">12+</span> Free Certificates</div>
+    </div>
+  </div>
+</section>
+
+<main class="main">
+
+  <!-- HOW TO USE -->
+  <div class="howto">
+    <div class="howto-head">
+      <div class="howto-icon">🗺️</div>
+      <h2 class="howto-title">How to use this portal</h2>
+    </div>
+    <div class="steps-grid">
+      <div class="step">
+        <div class="step-num">Step 01</div>
+        <div class="step-title">Pick a category</div>
+        <div class="step-body">Click any of the six cards below to browse courses in that topic area.</div>
+      </div>
+      <div class="step">
+        <div class="step-num">Step 02</div>
+        <div class="step-title">Enroll for free</div>
+        <div class="step-body">All courses are free to start. No credit card. No waiting. Just click and go.</div>
+      </div>
+      <div class="step">
+        <div class="step-num">Step 03</div>
+        <div class="step-title">Work at your pace</div>
+        <div class="step-body">Most courses take 1–6 hours. Do it in sessions. There's no deadline pressure.</div>
+      </div>
+      <div class="step">
+        <div class="step-num">Step 04</div>
+        <div class="step-title">Log your progress</div>
+        <div class="step-body">When done, update your row in Monday.com and attach your certificate.</div>
+      </div>
+      <div class="step">
+        <div class="step-num">Step 05</div>
+        <div class="step-title">Keep going</div>
+        <div class="step-body">No cap. Explore other categories. Build new skills whenever you're ready.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CATEGORY CARDS -->
+  <div class="section-eyebrow">Browse by category</div>
+  <nav class="cat-grid" aria-label="Course categories">
+
+    <a class="cat-card office" href="office.html">
+      <div class="cat-card-top">
+        <div class="cat-icon-wrap" style="background:#E8F0FE">📄</div>
+        <span class="cat-arrow">→</span>
+      </div>
+      <div class="cat-name">Microsoft Office Essentials</div>
+      <div class="cat-desc">Word, Excel, and PowerPoint — the backbone of daily work. Sharpen skills most people haven't revisited in years.</div>
+      <div class="cat-meta">
+        <span class="cat-pill">4 courses</span>
+        <span class="cat-pill">Word · Excel · PowerPoint</span>
+      </div>
+    </a>
+
+    <a class="cat-card ai" href="ai-tools.html">
+      <div class="cat-card-top">
+        <div class="cat-icon-wrap" style="background:#EDE7F6">✨</div>
+        <span class="cat-arrow">→</span>
+      </div>
+      <div class="cat-name">AI Tools — Claude & ChatGPT</div>
+      <div class="cat-desc">AI is already part of how we work. These courses make sure you know how to use it confidently and responsibly.</div>
+      <div class="cat-meta">
+        <span class="cat-pill">6 courses</span>
+        <span class="cat-pill">Claude · ChatGPT</span>
+      </div>
+    </a>
+
+    <a class="cat-card acct" href="accounting.html">
+      <div class="cat-card-top">
+        <div class="cat-icon-wrap" style="background:#E8F5E9">🧮</div>
+        <span class="cat-arrow">→</span>
+      </div>
+      <div class="cat-name">Accounting & QuickBooks</div>
+      <div class="cat-desc">Financial fluency helps everyone make smarter decisions. Build the baseline — bookkeeping to QBO.</div>
+      <div class="cat-meta">
+        <span class="cat-pill">4 courses</span>
+        <span class="cat-pill">Bookkeeping · QBO</span>
+      </div>
+    </a>
+
+    <a class="cat-card write" href="writing.html">
+      <div class="cat-card-top">
+        <div class="cat-icon-wrap" style="background:#FFF8E1">✏️</div>
+        <span class="cat-arrow">→</span>
+      </div>
+      <div class="cat-name">Business Writing & Communication</div>
+      <div class="cat-desc">Every email and report we send reflects Grow Brooklyn's credibility. Clear writing is a skill — and it's learnable.</div>
+      <div class="cat-meta">
+        <span class="cat-pill">3 courses</span>
+        <span class="cat-pill">Emails · Reports · Proposals</span>
+      </div>
+    </a>
+
+    <a class="cat-card social" href="social-media.html">
+      <div class="cat-card-top">
+        <div class="cat-icon-wrap" style="background:#FCE4EC">📱</div>
+        <span class="cat-arrow">→</span>
+      </div>
+      <div class="cat-name">Social Media Platforms</div>
+      <div class="cat-desc">How communities find us and how funders learn about our work. Go from casual user to strategic communicator.</div>
+      <div class="cat-meta">
+        <span class="cat-pill">5 courses</span>
+        <span class="cat-pill">Facebook · Instagram · LinkedIn · X</span>
+      </div>
+    </a>
+
+    <a class="cat-card mgmt" href="management.html">
+      <div class="cat-card-top">
+        <div class="cat-icon-wrap" style="background:#E4F4F4">🎯</div>
+        <span class="cat-arrow">→</span>
+      </div>
+      <div class="cat-name">Management & Leadership</div>
+      <div class="cat-desc">From time management and crisis response to strategic planning and team leadership — for staff at every level.</div>
+      <div class="cat-meta">
+        <span class="cat-pill">9 courses</span>
+        <span class="cat-pill">Great Learning · Free certs</span>
+      </div>
+    </a>
+
+  </nav>
+
+  <!-- MONDAY BLOCK -->
+  <div class="monday-block">
+    <div>
+      <div class="monday-label">Track your growth</div>
+      <h3 class="monday-title">Track your progress with your supervisor/manager</h3>
+      <p class="monday-body">Once you finish a course, update your status in the Staff Professional Development Tracker board, attach your certificate, and your manager gets notified automatically.</p>
+    </div>
+  </div>
+
+</main>
+
+<footer>
+  <div class="footer-inner">
+    <p>Grow Brooklyn, Inc. &nbsp;·&nbsp; Staff Learning Portal &nbsp;·&nbsp; Internal use only &nbsp;·&nbsp; Questions? Speak with your supervisor.<br>
+    <a href="index.html">Home</a> &nbsp;·&nbsp;
+    <a href="office.html">Microsoft Office</a> &nbsp;·&nbsp;
+    <a href="ai-tools.html">AI Tools</a> &nbsp;·&nbsp;
+    <a href="accounting.html">Accounting</a> &nbsp;·&nbsp;
+    <a href="writing.html">Business Writing</a> &nbsp;·&nbsp;
+    <a href="social-media.html">Social Media</a> &nbsp;·&nbsp;
+    <a href="management.html">Management</a>
+    </p>
+  </div>
+</footer>
+
+</body>
+</html>
